@@ -443,7 +443,6 @@
 
 <!-- ── HEADER ──────────────────────────────────────────────────────────── -->
 <header class="site-header">
-  
   <div class="header-hero">
     <div class="hero-eyebrow">Experience Strategy · Phase 1 Deliverable</div>
     <div class="hero-title">End-to-End Attendee Journey Map</div>
@@ -507,7 +506,6 @@
         <div>
           <div class="phase-name">Pre-Event</div>
         </div>
-        <div class="phase-period">June – November 2026</div>
       </div>
       <div class="cards-grid">
 
@@ -659,7 +657,6 @@
         <div>
           <div class="phase-name">During Event</div>
         </div>
-        <div class="phase-period">December 1–5, 2026 · Las Vegas</div>
       </div>
       <div class="cards-grid">
 
@@ -725,7 +722,7 @@
             <div class="step-badge">3</div>
             <div class="card-meta">
               <div class="card-name">Session Navigation &amp; Wayfinding</div>
-              <div class="tags"><span class="tag tag-app">App</span><span class="tag tag-kiosk">Kiosk</span></div>
+              <div class="tags"><span class="tag tag-app">App</span></div>
             </div>
           </div>
           <div class="card-body">
@@ -733,14 +730,13 @@
               <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
               <ul class="action-list attendee">
                 <li>Asks Concierge for next session location in-app; badge-scans into sessions</li>
-                <li>Stops at AI Avatar Kiosk for spoken wayfinding when navigating between venues</li>
               </ul>
             </div>
             <hr class="card-rule">
             <div class="action-block">
               <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
               <ul class="action-list agent">
-                <li>Kiosk provides spoken walking directions with optimal route and crowd-avoidance via Pointr intelligence</li>
+                <li>Provides walking directions with optimal route and crowd-avoidance via Pointr intelligence</li>
                 <li>"Based on the Bedrock sessions you attended, catch the AgentCore deep dive at 3 PM in Caesars Room 4"</li>
                 <li>Tracks badge scans in real time to update behavioral model and improve subsequent recommendations</li>
               </ul>
@@ -813,7 +809,6 @@
         <div>
           <div class="phase-name">Post-Event</div>
         </div>
-        <div class="phase-period">December 2026 – June 2027</div>
       </div>
       <div class="cards-grid">
 
@@ -942,7 +937,6 @@
       <div class="phase-heading">
         <div class="phase-icon pre">⏰</div>
         <div><div class="phase-name">Pre-Event</div></div>
-        <div class="phase-period">June – November 2026</div>
       </div>
       <div class="cards-grid">
 
@@ -1037,7 +1031,6 @@
       <div class="phase-heading">
         <div class="phase-icon during">🎪</div>
         <div><div class="phase-name">During Event</div></div>
-        <div class="phase-period">December 1–5, 2026 · Las Vegas</div>
       </div>
       <div class="cards-grid">
 
@@ -1125,34 +1118,6 @@
           </div>
         </div>
 
-        <div class="j-card">
-          <div class="card-top">
-            <div class="step-badge">4</div>
-            <div class="card-meta">
-              <div class="card-name">AI Avatar Kiosk Interaction</div>
-              <div class="tags"><span class="tag tag-kiosk">Kiosk</span><span class="tag tag-app">App</span></div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="action-block">
-              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
-              <ul class="action-list attendee">
-                <li>Stops at Venetian Expo Hall kiosk; scans badge for wayfinding to next meeting</li>
-                <li>Receives push notification link for a 30-second shareable video recap; previews and shares privately</li>
-              </ul>
-            </div>
-            <hr class="card-rule">
-            <div class="action-block">
-              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
-              <ul class="action-list agent">
-                <li>Greets executive by name in their preferred language with natural intonation and eye contact</li>
-                <li>Knows sessions attended via Concierge badge scan data; provides contextual navigation to next commitment</li>
-                <li>Generates shareable video recap off-kiosk (sent to phone) — respects executive privacy, frees kiosk throughput for wayfinding</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div><!-- /during -->
 
@@ -1161,7 +1126,6 @@
       <div class="phase-heading">
         <div class="phase-icon post">🏠</div>
         <div><div class="phase-name">Post-Event</div></div>
-        <div class="phase-period">December 2026 – June 2027</div>
       </div>
       <div class="cards-grid">
 
@@ -1259,7 +1223,7 @@
 
   const counts = {
     dev:  { pre: 5, during: 5, post: 4 },
-    exec: { pre: 3, during: 4, post: 3 }
+    exec: { pre: 3, during: 3, post: 3 }
   };
 
   function setPersona(p, btn) {
