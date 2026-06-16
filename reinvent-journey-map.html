@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS re:Invent 2026 — Attendee Journey Map</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+  :root {
+    --squid-ink:   #232F3E;
+    --squid-deep:  #161E2D;
+    --orange:      #FF9900;
+    --orange-dim:  #E07B00;
+    --blue:        #0073BB;
+    --blue-light:  #EAF4FB;
+    --orange-light:#FFF4E0;
+    --gray-bg:     #F2F3F3;
+    --border:      #D5DBDB;
+    --text:        #16191F;
+    --muted:       #546070;
+    --white:       #FFFFFF;
+    --green:       #1D8348;
+    --green-light: #EAF7EE;
+    --purple:      #6B21A8;
+    --purple-light:#F3E8FF;
+    --teal:        #0A7C6B;
+    --teal-light:  #E6F5F2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Amazon Ember', 'Open Sans', -apple-system, Arial, sans-serif;
+    background: var(--gray-bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ─────────────────────────────────── */
+  .site-header {
+    background: var(--squid-ink);
+    color: #fff;
+  }
+
+  .header-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .aws-wordmark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .aws-wordmark span {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.2px;
+  }
+
+  .pipe { color: rgba(255,255,255,0.3); font-weight: 300; }
+
+  .header-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .header-hero {
+    padding: 22px 28px 20px;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+
+  .hero-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .hero-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    max-width: 680px;
+  }
+
+  /* ── STICKY CONTROLS ────────────────────────── */
+  .controls-bar {
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+
+  .ctrl-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .persona-toggle {
+    display: flex;
+    background: var(--gray-bg);
+    border-radius: 6px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .persona-btn {
+    padding: 7px 18px;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .persona-btn.active {
+    background: var(--squid-ink);
+    color: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  }
+
+  .ctrl-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  .phase-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .phase-tab {
+    padding: 6px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    background: var(--white);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .phase-tab:hover { border-color: var(--orange); color: var(--orange-dim); }
+
+  .phase-tab.active {
+    border-color: var(--orange);
+    background: var(--orange);
+    color: #fff;
+  }
+
+  .tab-count {
+    font-size: 10px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+    padding: 1px 6px;
+  }
+
+  .phase-tab:not(.active) .tab-count {
+    background: var(--gray-bg);
+    color: var(--muted);
+  }
+
+  .legend {
+    margin-left: auto;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .leg-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+
+  /* ── PHASE SECTION ──────────────────────────── */
+  .journey-wrap {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 28px 28px 60px;
+  }
+
+  .phase-section {
+    margin-bottom: 48px;
+  }
+
+  .phase-section:last-child { margin-bottom: 0; }
+
+  .phase-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .phase-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .phase-icon.pre    { background: #EAF4FB; }
+  .phase-icon.during { background: #FFF4E0; }
+  .phase-icon.post   { background: #EAF7EE; }
+
+  .phase-name {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--squid-ink);
+  }
+
+  .phase-period {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-weight: 600;
+  }
+
+  /* ── CARDS ──────────────────────────────────── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+
+  .j-card {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .j-card:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+  }
+
+  .card-top {
+    padding: 15px 16px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .step-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--squid-ink);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .card-meta { flex: 1; min-width: 0; }
+
+  .card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 7px;
+  }
+
+  .tags { display: flex; gap: 4px; flex-wrap: wrap; }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  .tag-app    { background: var(--blue-light);   color: var(--blue); }
+  .tag-email  { background: #F0F0F0;              color: #555; }
+  .tag-slack  { background: #FCEDF9;              color: #611F69; }
+  .tag-kiosk  { background: var(--green-light);   color: var(--green); }
+  .tag-web    { background: #FFF9E0;              color: #7D5A00; }
+  .tag-mcp    { background: var(--purple-light);  color: var(--purple); }
+  .tag-quick  { background: var(--orange-light);  color: var(--orange-dim); }
+  .tag-ems    { background: var(--teal-light);    color: var(--teal); }
+
+  /* ── ACTION ROWS ────────────────────────────── */
+  .card-body { padding: 14px 16px; }
+
+  .action-block { margin-bottom: 12px; }
+  .action-block:last-child { margin-bottom: 0; }
+
+  .action-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 7px;
+  }
+
+  .action-header.attendee { color: var(--blue); }
+  .action-header.agent    { color: var(--orange-dim); }
+
+  .action-header .ah-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  .action-header.attendee .ah-icon { background: var(--blue-light); }
+  .action-header.agent    .ah-icon { background: var(--orange-light); }
+
+  .action-list {
+    list-style: none;
+    padding: 0;
+    border-left: 2px solid transparent;
+    padding-left: 12px;
+    margin-left: 2px;
+  }
+
+  .action-list.attendee { border-color: var(--blue); }
+  .action-list.agent    { border-color: var(--orange); }
+
+  .action-list li {
+    font-size: 12.5px;
+    color: var(--text);
+    padding: 3px 0 3px 0;
+    line-height: 1.45;
+    position: relative;
+  }
+
+  .action-list li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    position: absolute;
+    left: -15px;
+    top: 8px;
+  }
+
+  .action-list.attendee li::before { background: var(--blue); }
+  .action-list.agent    li::before { background: var(--orange); }
+
+  .card-rule {
+    border: none;
+    border-top: 1px solid var(--gray-bg);
+    margin: 11px 0;
+  }
+
+  /* ── VISIBILITY STATES ──────────────────────── */
+  .persona-panel { display: none; }
+  .persona-panel.active { display: block; }
+
+  .phase-section { display: none; }
+  .phase-section.vis { display: block; }
+
+  /* ── EMPTY STATE ────────────────────────────── */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+  }
+  .empty-state p { font-size: 15px; }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="header-bar">
+    <div class="aws-wordmark">
+      <svg width="42" height="25" viewBox="0 0 80 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22.4 17.6c0 1 .1 1.8.3 2.3.3.5.7 1.1 1.3 1.7-.2.3-.5.5-.8.5s-.8-.2-1.3-.5l-1.5-1c-1.4 1.5-3.1 2.3-5.1 2.3-1.6 0-2.9-.5-3.9-1.5s-1.5-2.3-1.5-3.9c0-1.7.6-3.1 1.8-4.1s2.9-1.5 5.2-1.5c.7 0 1.4.1 2.2.2v-2c0-2.3-1.2-3.4-3.6-3.4-1.4 0-3 .4-4.7 1.1l-.6-2.1c1.8-.8 3.6-1.3 5.7-1.3 2.1 0 3.7.5 4.8 1.6 1 1.1 1.6 2.6 1.6 4.7v5.4zm-2.8-.5v-3.5c-.7-.1-1.4-.2-2.2-.2-1.4 0-2.5.3-3.2.9-.7.5-1.1 1.3-1.1 2.4 0 1.8.9 2.7 2.7 2.7 1 0 1.8-.3 2.5-.8.8-.7 1.3-1.5 1.3-1.5zM37.4 22.8h-3.1l-2.6-9.7-2.6 9.7h-3.1L21.4 9.8h3l2.4 9.9 2.6-9.9h2.9l2.6 9.9 2.4-9.9h2.9l-3.8 13zM47.5 23.1c-1.9 0-3.4-.6-4.6-1.8-1.1-1.2-1.7-2.9-1.7-5 0-2.2.6-3.9 1.8-5.2 1.2-1.3 2.8-1.9 4.8-1.9 2 0 3.5.6 4.6 1.8 1.1 1.2 1.7 2.9 1.7 5 0 2.2-.6 3.9-1.8 5.2-1.2 1.2-2.8 1.9-4.8 1.9zm.2-2.3c2.4 0 3.7-1.6 3.7-4.8 0-3.2-1.2-4.8-3.7-4.8-2.4 0-3.7 1.6-3.7 4.8 0 3.2 1.2 4.8 3.7 4.8z" fill="#FF9900"/>
+        <path d="M58 41c-9.6 3.5-19.8 5.3-29.5 5.3C17.2 46.3 6.7 43.2 0 37.6c-.5-.5 0-1.1.6-.8 7 4 15.6 6.5 24.5 6.5 6 0 12.7-1.2 18.7-3.8.9-.4 1.7.6 1.2 1.5zM60.6 38c-.7-.8-4.4-.4-6-.2-.5.1-.6-.4-.1-.8 2.9-2 7.7-1.4 8.3-.8.6.7-.2 5.5-2.9 7.8-.4.4-.8.2-.6-.3.6-1.5 2-4.8 1.3-5.7z" fill="#FF9900"/>
+      </svg>
+      <span>AWS re:Invent 2026</span>
+      <span class="pipe">|</span>
+      <span class="header-sub">AI-Forward Experience Initiative</span>
+    </div>
+  </div>
+  <div class="header-hero">
+    <div class="hero-eyebrow">Experience Strategy · Phase 1 Deliverable</div>
+    <div class="hero-title">End-to-End Attendee Journey Map</div>
+    <div class="hero-desc">Attendee actions and AI agent actions across Pre-Event, During Event, and Post-Event — Developer and Executive personas.</div>
+  </div>
+</header>
+
+<!-- ── CONTROLS ─────────────────────────────────────────────────────────── -->
+<div class="controls-bar">
+  <span class="ctrl-label">Persona</span>
+  <div class="persona-toggle">
+    <button class="persona-btn active" onclick="setPersona('dev', this)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Developer
+    </button>
+    <button class="persona-btn" onclick="setPersona('exec', this)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+      Executive
+    </button>
+  </div>
+
+  <div class="ctrl-divider"></div>
+
+  <div class="phase-tabs">
+    <button class="phase-tab active" onclick="setPhase('all', this)">All Phases</button>
+    <button class="phase-tab" onclick="setPhase('pre', this)">
+      Pre-Event <span class="tab-count" id="cnt-pre">5</span>
+    </button>
+    <button class="phase-tab" onclick="setPhase('during', this)">
+      During Event <span class="tab-count" id="cnt-during">5</span>
+    </button>
+    <button class="phase-tab" onclick="setPhase('post', this)">
+      Post-Event <span class="tab-count" id="cnt-post">4</span>
+    </button>
+  </div>
+
+  <div class="legend">
+    <div class="leg-item">
+      <div class="leg-swatch" style="background:var(--blue)"></div>
+      Attendee Action
+    </div>
+    <div class="leg-item">
+      <div class="leg-swatch" style="background:var(--orange)"></div>
+      AI Agent Action
+    </div>
+  </div>
+</div>
+
+<!-- ── JOURNEY CONTENT ──────────────────────────────────────────────────── -->
+<div class="journey-wrap">
+
+  <!-- ════════════════════════════════════════════════
+       DEVELOPER
+       ════════════════════════════════════════════════ -->
+  <div class="persona-panel active" id="panel-dev">
+
+    <!-- PRE-EVENT -->
+    <div class="phase-section vis" data-phase="pre">
+      <div class="phase-heading">
+        <div class="phase-icon pre">⏰</div>
+        <div>
+          <div class="phase-name">Pre-Event</div>
+        </div>
+        <div class="phase-period">June – November 2026</div>
+      </div>
+      <div class="cards-grid">
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">1</div>
+            <div class="card-meta">
+              <div class="card-name">Registration &amp; Builder Profile</div>
+              <div class="tags"><span class="tag tag-web">Web</span><span class="tag tag-app">App</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Registers for re:Invent via reinvent.awsevents.com</li>
+                <li>Signs in with Builder ID; selects session interests and role</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Seeds Builder Profile from AWS console usage, certifications earned, training completions, and ABM engagement history</li>
+                <li>Begins pre-computing 684K personalized session rankings via nightly refresh cycle</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">2</div>
+            <div class="card-meta">
+              <div class="card-name">Quick Trial Activation</div>
+              <div class="tags"><span class="tag tag-email">Email</span><span class="tag tag-quick">Quick</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Receives email invitation; activates 6-month Quick free trial</li>
+                <li>Optionally connects work calendar (Google Workspace, M365, or Apple Calendar)</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Links Builder ID to Quick workspace</li>
+                <li>Stages first Morning Briefing template; pre-validates session + calendar sync before Day 1</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">3</div>
+            <div class="card-meta">
+              <div class="card-name">Personalized Catalog Discovery</div>
+              <div class="tags"><span class="tag tag-web">Web</span><span class="tag tag-app">App</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Accesses early Concierge chat on RIV website (September)</li>
+                <li>Browses personalized session recommendations; favorites sessions and builds schedule</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Surfaces recommendations grounded in Builder Profile and declared interests — not generic topic categories</li>
+                <li>Monitors favorited session capacity; alerts developer if a session approaches full before arrival</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">4</div>
+            <div class="card-meta">
+              <div class="card-name">Event Catalog API &amp; Build Challenge</div>
+              <div class="tags"><span class="tag tag-mcp">MCP</span><span class="tag tag-slack">Slack</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Connects Event Catalog API to Claude Desktop, Cursor, or team Slack bot (October)</li>
+                <li>Enters Build Challenge; builds and shares integration publicly on GitHub</li>
+                <li>Queries: "What sessions match my team's migration project?"</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Exposes public session catalog as structured REST + MCP tool calls (titles, abstracts, speakers, capacity)</li>
+                <li>Authenticates via OAuth-scoped Builder ID token; returns personal schedule as structured data</li>
+                <li>No cross-attendee queries; no write actions without in-app confirmation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">5</div>
+            <div class="card-meta">
+              <div class="card-name">App Onboarding — First Open</div>
+              <div class="tags"><span class="tag tag-app">App</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Opens rebuilt app; completes 30-second onboarding: "What's your current stack?" and "What problem are you solving this week?"</li>
+                <li>Receives Concierge greeting with full context already established from pre-event activity</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Parses free-text stack and problem statement for intent signals</li>
+                <li>Delivers first highly relevant session recommendation within 60 seconds of onboarding completion</li>
+                <li>Initializes Serendipity Engine with developer's technical context</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /pre -->
+
+    <!-- DURING EVENT -->
+    <div class="phase-section vis" data-phase="during">
+      <div class="phase-heading">
+        <div class="phase-icon during">🎪</div>
+        <div>
+          <div class="phase-name">During Event</div>
+        </div>
+        <div class="phase-period">December 1–5, 2026 · Las Vegas</div>
+      </div>
+      <div class="cards-grid">
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">1</div>
+            <div class="card-meta">
+              <div class="card-name">Morning Arrival &amp; Daily Briefing</div>
+              <div class="tags"><span class="tag tag-app">App</span><span class="tag tag-quick">Quick</span><span class="tag tag-email">Email</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Opens app each morning; reads 7 AM Morning Briefing with sessions, venues, and walking times</li>
+                <li>Acts on flagged conflicts or overnight schedule changes before leaving hotel</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Delivers briefing framed around that day's keynote theme: "Today's keynote: agentic AI in production — you have 3 sessions going deeper, here's the optimal sequence"</li>
+                <li>Flags scheduling conflicts with suggested alternatives; updates walking-time estimates in real time</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">2</div>
+            <div class="card-meta">
+              <div class="card-name">Autonomous Agent Panel</div>
+              <div class="tags"><span class="tag tag-app">App</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Reviews "While You Were Away" panel on each app open</li>
+                <li>Approves or declines agent-suggested schedule actions</li>
+                <li>Adjusts agent autonomy in preferences ("always ask me first")</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Monitors favorited session capacity; autonomously waitlists when a session approaches full</li>
+                <li>Detects schedule conflicts and surfaces resolution options without prompting</li>
+                <li>Surfaces Serendipity card: low-attendance session with high relevance, or peer with overlapping interests</li>
+                <li>Refreshes recommendations every 15 minutes based on time, location, and event momentum</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">3</div>
+            <div class="card-meta">
+              <div class="card-name">Session Navigation &amp; Wayfinding</div>
+              <div class="tags"><span class="tag tag-app">App</span><span class="tag tag-kiosk">Kiosk</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Asks Concierge for next session location in-app; badge-scans into sessions</li>
+                <li>Stops at AI Avatar Kiosk for spoken wayfinding when navigating between venues</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Kiosk provides spoken walking directions with optimal route and crowd-avoidance via Pointr intelligence</li>
+                <li>"Based on the Bedrock sessions you attended, catch the AgentCore deep dive at 3 PM in Caesars Room 4"</li>
+                <li>Tracks badge scans in real time to update behavioral model and improve subsequent recommendations</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">4</div>
+            <div class="card-meta">
+              <div class="card-name">Content Capture &amp; Session Tagging</div>
+              <div class="tags"><span class="tag tag-app">App</span><span class="tag tag-quick">Quick</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Tags sessions with custom labels: "migration eval," "cost optimization," "team demo candidate"</li>
+                <li>Takes in-app notes; photos slides and whiteboards via camera integration</li>
+                <li>Posts real-time LinkedIn insights from generated session summaries mid-week</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Associates badge scan data with session tags and personal labels for Trip Report organization</li>
+                <li>Auto-generates shareable session summaries with "Learn more at re:Invent" attribution link on every share</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">5</div>
+            <div class="card-meta">
+              <div class="card-name">Live MCP Integration</div>
+              <div class="tags"><span class="tag tag-mcp">MCP</span><span class="tag tag-slack">Slack</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Team Slack bot auto-posts session summaries to engineering channel throughout the week</li>
+                <li>Queries via MCP: "Block my calendar with 15-min walking buffers between afternoon sessions"</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Serves authenticated personal schedule, conflicts, and walking times as structured MCP tool calls</li>
+                <li>Enforces read-only personal data access; updates session context in real time as badge scans and capacity changes flow in</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /during -->
+
+    <!-- POST-EVENT -->
+    <div class="phase-section vis" data-phase="post">
+      <div class="phase-heading">
+        <div class="phase-icon post">🏠</div>
+        <div>
+          <div class="phase-name">Post-Event</div>
+        </div>
+        <div class="phase-period">December 2026 – June 2027</div>
+      </div>
+      <div class="cards-grid">
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">1</div>
+            <div class="card-meta">
+              <div class="card-name">Friday Trip Report</div>
+              <div class="tags"><span class="tag tag-quick">Quick</span><span class="tag tag-slack">Slack</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Reviews Trip Report organized by personal session tags — not generic AWS themes</li>
+                <li>Shares to Slack engineering channel; team schedules follow-up meeting on action items</li>
+                <li>Posts highlight to LinkedIn via in-app editor (preview → edit → publish, no context-switching)</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Generates thematic Trip Report organized by attendee's own labels first</li>
+                <li>Produces 2–3 minute video highlight reel from attended sessions, overlaid with personal tags and notes</li>
+                <li>Creates deep links to session recording timestamps, slide decks, and speaker contacts — navigable reference library, not just a summary</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">2</div>
+            <div class="card-meta">
+              <div class="card-name">Sunday Evening Handoff</div>
+              <div class="tags"><span class="tag tag-quick">Quick</span><span class="tag tag-email">Email</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Reviews nudge during travel home Sunday evening</li>
+                <li>Previews Trip Report; shares top 3 takeaways before Monday standup</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Sends "prep for Monday" nudge capturing the natural reflection window before the work week resumes</li>
+                <li>Surfaces top 3 takeaways pre-formatted for standup sharing</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">3</div>
+            <div class="card-meta">
+              <div class="card-name">Monday Work Integration</div>
+              <div class="tags"><span class="tag tag-quick">Quick</span><span class="tag tag-slack">Slack</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Joins first Monday work meeting; references session recording in migration proposal discussion</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Summarizes first work meeting and connects it to relevant RIV sessions: "You discussed cost optimization — here are the 3 sessions you attended on that topic"</li>
+                <li>Bridges "conference tool" identity to "work tool" identity for the first time</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">4</div>
+            <div class="card-meta">
+              <div class="card-name">6-Month Trial &amp; re:Invent Callbacks</div>
+              <div class="tags"><span class="tag tag-quick">Quick</span><span class="tag tag-email">Email</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Uses Quick for ongoing meeting summaries and action item tracking (Jan–June)</li>
+                <li>References Aurora migration deep dive when preparing a migration proposal for leadership</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Delivers "re:Invent callback" nudges when work topics align: "You're preparing a migration proposal — here's the session recording and your notes from the Aurora deep dive at RIV"</li>
+                <li>All RIV content persists permanently regardless of trial conversion decision</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /post -->
+
+  </div><!-- /panel-dev -->
+
+
+  <!-- ════════════════════════════════════════════════
+       EXECUTIVE
+       ════════════════════════════════════════════════ -->
+  <div class="persona-panel" id="panel-exec">
+
+    <!-- PRE-EVENT -->
+    <div class="phase-section vis" data-phase="pre">
+      <div class="phase-heading">
+        <div class="phase-icon pre">⏰</div>
+        <div><div class="phase-name">Pre-Event</div></div>
+        <div class="phase-period">June – November 2026</div>
+      </div>
+      <div class="cards-grid">
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">1</div>
+            <div class="card-meta">
+              <div class="card-name">Registration &amp; Executive Summit Enrollment</div>
+              <div class="tags"><span class="tag tag-web">Web</span><span class="tag tag-ems">EMS</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Registers for re:Invent; enrolls in Executive Summit</li>
+                <li>EA schedules EBC meetings in EMS; AM books partner dinners and hospitality events</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Syncs EMS API with Concierge; begins aggregating commitments currently scattered across up to 6 tools</li>
+                <li>Builds unified commitment graph: Executive Summit sessions + EBC meetings + partner dinners + hospitality</li>
+                <li>Seeds Builder Profile with AWS account usage and executive ABM engagement history</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">2</div>
+            <div class="card-meta">
+              <div class="card-name">ABM Executive Brief — AM Preparation</div>
+              <div class="tags"><span class="tag tag-slack">Slack</span><span class="tag tag-quick">Quick</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Account Manager receives ABM Executive Brief before first onsite meeting</li>
+                <li>AM reviews 5-minute structured brief; prepares discovery questions aligned to account's stated strategic priorities</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Synthesizes digital intent signals, event history, EiR engagements, partner relationships, and live Salesforce pipeline state into one brief</li>
+                <li>Delivers via Slack, email, or Quick in AM's existing workflow — no new surface required</li>
+                <li>Auto-generates suggested discovery questions from account's active intent signals</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">3</div>
+            <div class="card-meta">
+              <div class="card-name">Quick Activation &amp; Calendar Sync</div>
+              <div class="tags"><span class="tag tag-quick">Quick</span><span class="tag tag-email">Email</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>EA activates Quick trial; connects executive's work calendar</li>
+                <li>EA confirms Morning Briefing will include all EBC and hospitality commitments</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Pre-validates Morning Briefing completeness: all confirmed commitments must be present — an incomplete briefing is withheld rather than sent with missing data</li>
+                <li>Stages Day 1 Morning Briefing; confirms EMS integration is live before event week begins</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /pre -->
+
+    <!-- DURING EVENT -->
+    <div class="phase-section vis" data-phase="during">
+      <div class="phase-heading">
+        <div class="phase-icon during">🎪</div>
+        <div><div class="phase-name">During Event</div></div>
+        <div class="phase-period">December 1–5, 2026 · Las Vegas</div>
+      </div>
+      <div class="cards-grid">
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">1</div>
+            <div class="card-meta">
+              <div class="card-name">Unified Morning Briefing</div>
+              <div class="tags"><span class="tag tag-quick">Quick</span><span class="tag tag-email">Email</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Reads single Morning Briefing with every commitment merged: ES sessions + EBC meetings + partner dinners + hospitality — no 6-tool fragmentation</li>
+                <li>Acts on walking-time flags and conflict alerts before leaving hotel room</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Flags 14-minute walking-time conflicts between consecutive venues before the executive encounters them</li>
+                <li>Frames briefing around keynote theme; connects executive's sessions to the day's strategic narrative</li>
+                <li>Propagates any overnight EMS changes before briefing sends — executive never sees stale data</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">2</div>
+            <div class="card-meta">
+              <div class="card-name">Priority Access Intelligence</div>
+              <div class="tags"><span class="tag tag-app">App</span><span class="tag tag-quick">Quick</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Receives notification that a high-demand main track session has a reserved hold</li>
+                <li>Claims or releases the hold without contacting the ops team</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Monitors high-demand session capacity in real time for VP+ and Executive Summit registrants only</li>
+                <li>Sends early notification + reserved-capacity hold silently — invisible to general attendees; mirrors airline upgrade logic</li>
+                <li>Auto-releases unclaimed hold 5 minutes before session start</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">3</div>
+            <div class="card-meta">
+              <div class="card-name">Multi-Actor Schedule Sync</div>
+              <div class="tags"><span class="tag tag-quick">Quick</span><span class="tag tag-ems">EMS</span><span class="tag tag-email">Email</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>AM reschedules an EBC meeting in EMS mid-event</li>
+                <li>Executive, EA, and AM all receive synchronized update — no manual coordination required</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>EMS pushes schedule change to Concierge via API immediately on save</li>
+                <li>Executive's next Morning Briefing reflects new time in next refresh cycle</li>
+                <li>Both EA and executive receive notification of the change automatically — no actor out of sync</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">4</div>
+            <div class="card-meta">
+              <div class="card-name">AI Avatar Kiosk Interaction</div>
+              <div class="tags"><span class="tag tag-kiosk">Kiosk</span><span class="tag tag-app">App</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Stops at Venetian Expo Hall kiosk; scans badge for wayfinding to next meeting</li>
+                <li>Receives push notification link for a 30-second shareable video recap; previews and shares privately</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Greets executive by name in their preferred language with natural intonation and eye contact</li>
+                <li>Knows sessions attended via Concierge badge scan data; provides contextual navigation to next commitment</li>
+                <li>Generates shareable video recap off-kiosk (sent to phone) — respects executive privacy, frees kiosk throughput for wayfinding</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /during -->
+
+    <!-- POST-EVENT -->
+    <div class="phase-section vis" data-phase="post">
+      <div class="phase-heading">
+        <div class="phase-icon post">🏠</div>
+        <div><div class="phase-name">Post-Event</div></div>
+        <div class="phase-period">December 2026 – June 2027</div>
+      </div>
+      <div class="cards-grid">
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">1</div>
+            <div class="card-meta">
+              <div class="card-name">Executive Trip Report</div>
+              <div class="tags"><span class="tag tag-quick">Quick</span><span class="tag tag-email">Email</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>Reviews Trip Report organized by declared strategic priorities — not developer-style tags</li>
+                <li>Shares key insights and action items with leadership team</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Generates executive-framed Trip Report synthesized around strategic priorities declared at registration</li>
+                <li>Surfaces prioritized action items with links to session recordings and relevant account signals for immediate follow-through</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">2</div>
+            <div class="card-meta">
+              <div class="card-name">AM Post-Event Follow-Up</div>
+              <div class="tags"><span class="tag tag-quick">Quick</span><span class="tag tag-slack">Slack</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>AM follows up with executive; references strategic context from in-person meeting</li>
+                <li>AM uses updated account brief to prep next engagement in January–March procurement cycle</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Updates ABM Executive Brief post-event with full engagement summary: sessions attended, conversations, agreed next steps</li>
+                <li>Surfaces updated brief to AM via AWSentral, Slack, or Quick before next account touchpoint</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-card">
+          <div class="card-top">
+            <div class="step-badge">3</div>
+            <div class="card-meta">
+              <div class="card-name">Ongoing Quick Trial &amp; Procurement Window</div>
+              <div class="tags"><span class="tag tag-quick">Quick</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="action-block">
+              <div class="action-header attendee"><div class="ah-icon">👤</div>Attendee Action</div>
+              <ul class="action-list attendee">
+                <li>EA uses Quick for ongoing meeting summaries and leadership calendar management through Q1</li>
+                <li>Executive references RIV session context in board prep and strategic planning</li>
+              </ul>
+            </div>
+            <hr class="card-rule">
+            <div class="action-block">
+              <div class="action-header agent"><div class="ah-icon">⚡</div>AI Agent Action</div>
+              <ul class="action-list agent">
+                <li>Delivers "re:Invent callback" moments when work topics align with attended RIV sessions</li>
+                <li>6-month trial covers the full January–March enterprise procurement cycle before expiration — timed deliberately to close within the buyer's budget window</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /post -->
+
+  </div><!-- /panel-exec -->
+
+</div><!-- /journey-wrap -->
+
+<script>
+  let persona = 'dev';
+  let phase   = 'all';
+
+  const counts = {
+    dev:  { pre: 5, during: 5, post: 4 },
+    exec: { pre: 3, during: 4, post: 3 }
+  };
+
+  function setPersona(p, btn) {
+    persona = p;
+    document.querySelectorAll('.persona-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.persona-panel').forEach(el => el.classList.remove('active'));
+    document.getElementById('panel-' + p).classList.add('active');
+    updateCounts();
+    applyPhase();
+  }
+
+  function setPhase(ph, btn) {
+    phase = ph;
+    document.querySelectorAll('.phase-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyPhase();
+  }
+
+  function applyPhase() {
+    const panel = document.getElementById('panel-' + persona);
+    panel.querySelectorAll('.phase-section').forEach(sec => {
+      const sp = sec.getAttribute('data-phase');
+      const show = phase === 'all' || phase === sp;
+      sec.classList.toggle('vis', show);
+      sec.style.marginBottom = show && phase === 'all' ? '48px' : '0';
+    });
+  }
+
+  function updateCounts() {
+    const c = counts[persona];
+    document.getElementById('cnt-pre').textContent    = c.pre;
+    document.getElementById('cnt-during').textContent = c.during;
+    document.getElementById('cnt-post').textContent   = c.post;
+  }
+
+  // init
+  updateCounts();
+  applyPhase();
+</script>
+</body>
+</html>
